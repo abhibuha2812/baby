@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Parent Panel</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #4CD9FF, #0096FF);
+            height: 100vh;
+            color: white;
+        }
+
+        h1 {
+            font-size: 35px;
+            margin-top: 50px;
+            animation: fadeIn 1s;
+        }
+
+        .button {
+            margin-top: 40px;
+            padding: 18px 35px;
+            font-size: 25px;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            background: #0077CC;
+            box-shadow: 0 0 20px rgba(0, 150, 250, 0.7);
+            cursor: pointer;
+            transition: 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+
+        .button:hover {
+            background: #005F99;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 10px #fff;
+            }
+
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 25px #fff;
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 10px #fff;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📲 Parent Notification Panel</h1>
+
+    <button class="button" id="enable">Enable Notifications</button>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js"></script>
+    <script src="firebase.js"></script>
+
+    <script>
+        document.getElementById("enable").onclick = async () => {
+            Notification.requestPermission();
+
+            const token = await getTokenForPush();
+
+            await fetch("/api/alert", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ subscribe: token })
+            });
+
+            alert("Notification Enabled!");
+        };
+    </script>
+
+</body>
+
+</html>
